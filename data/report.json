@@ -1,0 +1,2218 @@
+{
+ "meta": {
+  "client": "Potentially",
+  "domain": "potential.ly",
+  "snapshot_date": "2026-10-21",
+  "prepared_by": "Anas Tali",
+  "crawl_started": "2026-10-21T16:20:53",
+  "sources": {
+   "crawl": {
+    "status": "live",
+    "label": "Site crawler",
+    "note": "Manual run 21 Oct 2026 — n8n will schedule weekly"
+   },
+   "lighthouse": {
+    "status": "live",
+    "label": "Google Lighthouse 13",
+    "note": "Mobile lab runs, 21 Oct 2026 — n8n will schedule via PageSpeed API"
+   },
+   "geo_prompts": {
+    "status": "live",
+    "label": "AI answer prompt test",
+    "note": "12 buyer prompts, 1 AI search engine, 21 Oct 2026"
+   },
+   "autocomplete": {
+    "status": "live",
+    "label": "Google Autocomplete (en-GB)",
+    "note": "Demand signals without volumes"
+   },
+   "semrush": {
+    "status": "pending",
+    "label": "Semrush",
+    "note": "Keyword volumes, rankings, AI visibility — awaiting n8n connection"
+   },
+   "ga4": {
+    "status": "pending",
+    "label": "Google Analytics 4",
+    "note": "Traffic, demo requests, AI referrals — awaiting n8n connection"
+   }
+  }
+ },
+ "kpis": {
+  "urls_crawled": 46,
+  "html_pages": 46,
+  "server_errors": 0,
+  "avg_mobile_performance": 98,
+  "avg_accessibility": 99,
+  "avg_seo": 100,
+  "avg_best_practices": 100,
+  "worst_lcp_s": 1.9,
+  "median_lcp_s": 1.3,
+  "median_weight_mb": 0.5,
+  "max_weight_mb": 1.5,
+  "geo_score": 43,
+  "ai_citations": 0,
+  "ai_prompts": 12,
+  "brand_mentions": 1,
+  "entity_confused": 2,
+  "branded_prompts": 2,
+  "missing_meta_total": 0,
+  "pages_total_checked": 42,
+  "multi_h1": 0,
+  "missing_h1": 0,
+  "resources": 22,
+  "latest_resource": "2023-02-13",
+  "no_brand_titles": 14,
+  "legacy_name_titles": 2,
+  "archive_links": 12,
+  "broken_links": 0,
+  "malformed_links": 0,
+  "sitemap_issues": 6
+ },
+ "site": {
+  "robots_txt": "User-agent: *\nAllow: /\n\nSitemap: https://www.potential.ly/sitemap.xml\n",
+  "robots_status": 200,
+  "llms.txt": 200,
+  "llms-full.txt": 404,
+  ".well-known/security.txt": 404,
+  "http_to_https": "https://www.potential.ly/",
+  "www_final": "https://www.potential.ly/",
+  "www_status": 200,
+  "soft404_status": 404,
+  "headers": {
+   "strict-transport-security": "max-age=63072000",
+   "content-security-policy": null,
+   "x-frame-options": "SAMEORIGIN",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "strict-origin-when-cross-origin",
+   "server": "Vercel",
+   "cache-control": "public, max-age=0, must-revalidate",
+   "cf-cache-status": null,
+   "x-powered-by": null
+  },
+  "bot_access": {
+   "Googlebot": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   },
+   "Bingbot": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   },
+   "OAI-SearchBot": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   },
+   "GPTBot": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   },
+   "ChatGPT-User": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   },
+   "PerplexityBot": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   },
+   "ClaudeBot": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   },
+   "Applebot": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   },
+   "CCBot": {
+    "status": 200,
+    "bytes": 135878,
+    "has_h1": true
+   }
+  },
+  "sitemaps": {
+   "page": {
+    "count": 20,
+    "http_urls": 0
+   },
+   "resources": {
+    "count": 22,
+    "http_urls": 0
+   },
+   "legal": {
+    "count": 4,
+    "http_urls": 0
+   }
+  },
+  "geo": {
+   "homepage_status": 200,
+   "robots_txt": true,
+   "llms_txt": true,
+   "homepage_h1": 1,
+   "organization_schema": true,
+   "product_schema": false,
+   "same_as": false,
+   "faq_schema": false,
+   "schema_types": [
+    "Organization",
+    "PostalAddress",
+    "WebPage",
+    "WebSite"
+   ],
+   "ai_bots_blocked": []
+  }
+ },
+ "sections": [
+  {
+   "section": "page",
+   "label": "Product & company pages",
+   "pages": 20,
+   "missing_meta": 0,
+   "long_title": 0,
+   "no_brand_title": 0,
+   "missing_h1": 0,
+   "multi_h1": 0,
+   "thin": 0,
+   "faq": 1,
+   "question_headings": 0,
+   "imgs": 308,
+   "imgs_noalt": 87,
+   "avg_words": 1548,
+   "avg_ms": 350
+  },
+  {
+   "section": "resources",
+   "label": "Resources (articles)",
+   "pages": 22,
+   "missing_meta": 0,
+   "long_title": 6,
+   "no_brand_title": 14,
+   "missing_h1": 0,
+   "multi_h1": 0,
+   "thin": 0,
+   "faq": 2,
+   "question_headings": 5,
+   "imgs": 40,
+   "imgs_noalt": 40,
+   "avg_words": 1512,
+   "avg_ms": 423
+  }
+ ],
+ "schema": [
+  {
+   "type": "Organization",
+   "pages": 46
+  },
+  {
+   "type": "SoftwareApplication",
+   "pages": 2
+  },
+  {
+   "type": "FAQPage",
+   "pages": 1
+  },
+  {
+   "type": "Review",
+   "pages": 0
+  },
+  {
+   "type": "Article",
+   "pages": 22
+  },
+  {
+   "type": "Person",
+   "pages": 22
+  },
+  {
+   "type": "Event",
+   "pages": 0
+  },
+  {
+   "type": "VideoObject",
+   "pages": 0
+  },
+  {
+   "type": "HowTo",
+   "pages": 0
+  },
+  {
+   "type": "BreadcrumbList",
+   "pages": 44
+  }
+ ],
+ "cadence": [
+  {
+   "year": "2021",
+   "items": 19,
+   "focus_items": 9
+  },
+  {
+   "year": "2022",
+   "items": 2,
+   "focus_items": 1
+  },
+  {
+   "year": "2023",
+   "items": 1,
+   "focus_items": 1
+  },
+  {
+   "year": "2024",
+   "items": 0,
+   "focus_items": 0
+  },
+  {
+   "year": "2025",
+   "items": 0,
+   "focus_items": 0
+  },
+  {
+   "year": "2026",
+   "items": 0,
+   "focus_items": 0
+  }
+ ],
+ "priority_pages": [
+  {
+   "label": "Homepage",
+   "url": "https://www.potential.ly/",
+   "title": "Potentially — skills and career readiness for universities",
+   "title_len": 58,
+   "meta_desc": "See every student's skills, with the evidence attached. Portfolios, skills capture and career readiness inside Canvas, Blackboard, Moodle and D2L.",
+   "h1": [
+    "Make learning visible.Make skills verifiable."
+   ],
+   "words": 1197,
+   "schema": [
+    "Organization",
+    "PostalAddress",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 11,
+   "imgs": 32
+  },
+  {
+   "label": "Teaching & Learning",
+   "url": "https://www.potential.ly/teaching-learning",
+   "title": "Teaching & Learning — Potentially",
+   "title_len": 33,
+   "meta_desc": "Embed skills across every programme and evidence them as students study: skills capture, portfolios, work-integrated learning and analytics, in your LMS.",
+   "h1": [
+    "Embed skills in every programme. Evidence them as students study."
+   ],
+   "words": 1783,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 1,
+   "imgs": 24
+  },
+  {
+   "label": "LMS Skills Capture",
+   "url": "https://www.potential.ly/teaching-learning/skills-capture",
+   "title": "LMS Skills Capture — Potentially",
+   "title_len": 32,
+   "meta_desc": "Connect courses to your skills framework so students accumulate evidence from the work you already set and mark.",
+   "h1": [
+    "Turn a whole course catalogue into skills, without a two‑year mapping project."
+   ],
+   "words": 990,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 0,
+   "imgs": 2
+  },
+  {
+   "label": "Portfolio Learning",
+   "url": "https://www.potential.ly/teaching-learning/portfolio",
+   "title": "Portfolio Learning — Potentially",
+   "title_len": 32,
+   "meta_desc": "Seven portfolio types, set and marked inside your LMS or standalone. Longitudinal and assessment portfolios that students keep after graduation.",
+   "h1": [
+    "Portfolio learning for every student and every programme."
+   ],
+   "words": 1457,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 2,
+   "imgs": 7
+  },
+  {
+   "label": "Pathways (awards)",
+   "url": "https://www.potential.ly/pathways",
+   "title": "Pathways — Potentially",
+   "title_len": 22,
+   "meta_desc": "Run your co-curricular award across the whole institution. Potentially holds the award, the activities that count toward it, and the evidence behind each one.",
+   "h1": [
+    "The co-curricular award platform that reaches your whole institution."
+   ],
+   "words": 1353,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 0,
+   "imgs": 28
+  },
+  {
+   "label": "Insight Compass",
+   "url": "https://www.potential.ly/insight-compass",
+   "title": "Insight Compass — self-assessment and 360 — Potentially",
+   "title_len": 55,
+   "meta_desc": "Build self-assessments and 360 feedback in one editor. Everyone who completes one gets an instant, personalised report.",
+   "h1": [
+    "Self-assessments and 360 feedback with instant reports."
+   ],
+   "words": 1869,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 1,
+   "imgs": 9
+  },
+  {
+   "label": "Career readiness (NACE)",
+   "url": "https://www.potential.ly/insight-compass/frameworks",
+   "title": "Career readiness assessment — Insight Compass — Potentially",
+   "title_len": 59,
+   "meta_desc": "Run a career readiness self-assessment or 360 on the eight NACE competencies. Every student gets an instant report and a next step at your career center.",
+   "h1": [
+    "A career readiness assessment, ready on day one."
+   ],
+   "words": 1754,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 1,
+   "imgs": 9
+  },
+  {
+   "label": "Career Services",
+   "url": "https://www.potential.ly/career-services",
+   "title": "Career Services — Potentially",
+   "title_len": 29,
+   "meta_desc": "Reach every student, not just the ones who book. Events, readiness programmes, awards and placements, as your careers portal or inside the LMS.",
+   "h1": [
+    "Career readiness built into the curriculum."
+   ],
+   "words": 1860,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 9,
+   "imgs": 41
+  },
+  {
+   "label": "CPD",
+   "url": "https://www.potential.ly/cpd",
+   "title": "Professional development & CPD — Potentially",
+   "title_len": 44,
+   "meta_desc": "A learning platform for professional development: run your own programmes, keep every course, conference and certificate in one record, and report on it.",
+   "h1": [
+    "Potentially is a learning platform for professional development."
+   ],
+   "words": 1270,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 5,
+   "imgs": 22
+  },
+  {
+   "label": "Integrations",
+   "url": "https://www.potential.ly/integrations",
+   "title": "Integrations and security — Potentially",
+   "title_len": 39,
+   "meta_desc": "Connects to what a university already runs: Canvas, Blackboard, Moodle and D2L over LTI 1.3, SAML 2.0 single sign-on, SCORM and Open Badges. EU hosting.",
+   "h1": [
+    "Potentially connects to the systems you run."
+   ],
+   "words": 1032,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 0,
+   "imgs": 5
+  },
+  {
+   "label": "Case studies",
+   "url": "https://www.potential.ly/case-studies",
+   "title": "Case studies — Potentially",
+   "title_len": 26,
+   "meta_desc": "How Westminster, BCU, Jisc, Berry College and others run student development, career readiness and staff development on Potentially.",
+   "h1": [
+    "See what other institutions have built."
+   ],
+   "words": 936,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 3,
+   "imgs": 6
+  },
+  {
+   "label": "Contact / demo",
+   "url": "https://www.potential.ly/contact",
+   "title": "Contact — Potentially",
+   "title_len": 21,
+   "meta_desc": "Book a thirty-minute demo of Potentially, ask a question, or pick a time directly.",
+   "h1": [
+    "Get in touch."
+   ],
+   "words": 669,
+   "schema": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ],
+   "has_faq": false,
+   "imgs_noalt": 0,
+   "imgs": 3
+  }
+ ],
+ "sitemap_hygiene": [
+  {
+   "url": "https://www.potential.ly/case-studies",
+   "issue": "Six institutions (Westminster, BCU, Jisc, Loughborough, UCC, Berry) share one URL: no page per case study for engines to cite",
+   "section": "page"
+  },
+  {
+   "url": "https://www.potential.ly/resources/9-ways-to-create-a-fun-and-engaging-course-on-potential-ly",
+   "issue": "Title still uses the old name “Potential.ly”",
+   "section": "resources"
+  },
+  {
+   "url": "https://www.potential.ly/resources/potential-ly-101-building-a-scalable-award-structure",
+   "issue": "Title still uses the old name “Potential.ly”",
+   "section": "resources"
+  },
+  {
+   "url": "https://www.potential.ly/resources/how-can-universities-prepare-students-for-work",
+   "issue": "Newest article, published 13 Feb 2023: nothing new in the resource hub for 3½ years",
+   "section": "resources"
+  },
+  {
+   "url": "https://www.potential.ly/resources/examples-of-learning-management-systems",
+   "issue": "Off-positioning topic (generic LMS listicle from the corporate-learning era)",
+   "section": "resources"
+  },
+  {
+   "url": "https://www.potential.ly/resources/the-student-guide-to-vpns",
+   "issue": "One of 12 ClassOf2020 archive pages linked from /resources (correctly noindexed, but off-topic)",
+   "section": "resources"
+  }
+ ],
+ "broken_links": [],
+ "malformed_links": [],
+ "lighthouse": [
+  {
+   "label": "Homepage",
+   "url": "https://www.potential.ly/",
+   "fetched": "2026-10-21T15:20:06.734Z",
+   "performance": 99,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.8,
+   "fcp_s": 1.1,
+   "tbt_ms": 67,
+   "cls": 0.0,
+   "si_s": 1.7,
+   "weight_kb": 546,
+   "requests": 23,
+   "opportunities": [],
+   "failing_audits": []
+  },
+  {
+   "label": "Teaching & Learning",
+   "url": "https://www.potential.ly/teaching-learning",
+   "fetched": "2026-10-21T15:20:18.248Z",
+   "performance": 100,
+   "accessibility": 96,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.2,
+   "fcp_s": 1.2,
+   "tbt_ms": 35,
+   "cls": 0.024,
+   "si_s": 1.9,
+   "weight_kb": 491,
+   "requests": 20,
+   "opportunities": [],
+   "failing_audits": [
+    {
+     "category": "accessibility",
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio."
+    }
+   ]
+  },
+  {
+   "label": "LMS Skills Capture",
+   "url": "https://www.potential.ly/teaching-learning/skills-capture",
+   "fetched": "2026-10-21T15:20:29.819Z",
+   "performance": 98,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.3,
+   "fcp_s": 1.1,
+   "tbt_ms": 36,
+   "cls": 0.088,
+   "si_s": 1.7,
+   "weight_kb": 360,
+   "requests": 10,
+   "opportunities": [],
+   "failing_audits": []
+  },
+  {
+   "label": "Portfolio Learning",
+   "url": "https://www.potential.ly/teaching-learning/portfolio",
+   "fetched": "2026-10-21T15:20:41.038Z",
+   "performance": 99,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.2,
+   "fcp_s": 1.2,
+   "tbt_ms": 33,
+   "cls": 0.072,
+   "si_s": 2.2,
+   "weight_kb": 432,
+   "requests": 13,
+   "opportunities": [],
+   "failing_audits": []
+  },
+  {
+   "label": "Pathways (awards)",
+   "url": "https://www.potential.ly/pathways",
+   "fetched": "2026-10-21T15:20:52.747Z",
+   "performance": 99,
+   "accessibility": 97,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.9,
+   "fcp_s": 1.2,
+   "tbt_ms": 37,
+   "cls": 0.006,
+   "si_s": 1.9,
+   "weight_kb": 704,
+   "requests": 26,
+   "opportunities": [],
+   "failing_audits": [
+    {
+     "category": "accessibility",
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio."
+    }
+   ]
+  },
+  {
+   "label": "Insight Compass",
+   "url": "https://www.potential.ly/insight-compass",
+   "fetched": "2026-10-21T15:21:04.363Z",
+   "performance": 100,
+   "accessibility": 97,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.3,
+   "fcp_s": 1.1,
+   "tbt_ms": 34,
+   "cls": 0.012,
+   "si_s": 1.5,
+   "weight_kb": 472,
+   "requests": 14,
+   "opportunities": [],
+   "failing_audits": [
+    {
+     "category": "accessibility",
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio."
+    }
+   ]
+  },
+  {
+   "label": "Career readiness (NACE)",
+   "url": "https://www.potential.ly/insight-compass/frameworks",
+   "fetched": "2026-10-21T15:21:15.482Z",
+   "performance": 100,
+   "accessibility": 97,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.3,
+   "fcp_s": 1.1,
+   "tbt_ms": 39,
+   "cls": 0.007,
+   "si_s": 1.6,
+   "weight_kb": 461,
+   "requests": 14,
+   "opportunities": [],
+   "failing_audits": [
+    {
+     "category": "accessibility",
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio."
+    }
+   ]
+  },
+  {
+   "label": "Career Services",
+   "url": "https://www.potential.ly/career-services",
+   "fetched": "2026-10-21T15:21:26.714Z",
+   "performance": 90,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.3,
+   "fcp_s": 1.0,
+   "tbt_ms": 31,
+   "cls": 0.211,
+   "si_s": 1.5,
+   "weight_kb": 528,
+   "requests": 24,
+   "opportunities": [],
+   "failing_audits": []
+  },
+  {
+   "label": "CPD",
+   "url": "https://www.potential.ly/cpd",
+   "fetched": "2026-10-21T15:21:38.055Z",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.7,
+   "fcp_s": 1.2,
+   "tbt_ms": 36,
+   "cls": 0.012,
+   "si_s": 1.7,
+   "weight_kb": 1492,
+   "requests": 26,
+   "opportunities": [],
+   "failing_audits": []
+  },
+  {
+   "label": "Integrations",
+   "url": "https://www.potential.ly/integrations",
+   "fetched": "2026-10-21T15:21:49.496Z",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.3,
+   "fcp_s": 1.1,
+   "tbt_ms": 41,
+   "cls": 0.0,
+   "si_s": 1.6,
+   "weight_kb": 380,
+   "requests": 13,
+   "opportunities": [],
+   "failing_audits": []
+  },
+  {
+   "label": "Case studies",
+   "url": "https://www.potential.ly/case-studies",
+   "fetched": "2026-10-21T15:22:00.716Z",
+   "performance": 93,
+   "accessibility": 100,
+   "best_practices": 96,
+   "seo": 100,
+   "lcp_s": 1.5,
+   "fcp_s": 1.2,
+   "tbt_ms": 36,
+   "cls": 0.163,
+   "si_s": 1.7,
+   "weight_kb": 1515,
+   "requests": 25,
+   "opportunities": [],
+   "failing_audits": [
+    {
+     "category": "best-practices",
+     "id": "inspector-issues",
+     "title": "Issues were logged in the `Issues` panel in Chrome Devtools"
+    }
+   ]
+  },
+  {
+   "label": "Contact / demo",
+   "url": "https://www.potential.ly/contact",
+   "fetched": "2026-10-21T15:22:13.679Z",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 100,
+   "lcp_s": 1.3,
+   "fcp_s": 1.0,
+   "tbt_ms": 41,
+   "cls": 0.016,
+   "si_s": 1.7,
+   "weight_kb": 357,
+   "requests": 11,
+   "opportunities": [],
+   "failing_audits": []
+  }
+ ],
+ "competitors": [
+  {
+   "name": "PebblePad",
+   "domain": "pebblepad.com",
+   "url": "https://pebblepad.com/",
+   "lighthouse": {
+    "label": "PebblePad",
+    "url": "https://pebblepad.com/",
+    "fetched": "2026-10-21T15:23:38.549Z",
+    "performance": 55,
+    "accessibility": 89,
+    "best_practices": 77,
+    "seo": 92,
+    "lcp_s": 19.4,
+    "fcp_s": 7.9,
+    "tbt_ms": 131,
+    "cls": 0,
+    "si_s": 10.1,
+    "weight_kb": 8519,
+    "requests": 218,
+    "opportunities": [
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savings_ms": 3750
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savings_ms": 1900
+     },
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savings_ms": 1200
+     },
+     {
+      "id": "font-display-insight",
+      "title": "Font display",
+      "savings_ms": 350
+     }
+    ],
+    "failing_audits": [
+     {
+      "category": "accessibility",
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio."
+     },
+     {
+      "category": "accessibility",
+      "id": "heading-order",
+      "title": "Heading elements are not in a sequentially-descending order"
+     },
+     {
+      "category": "accessibility",
+      "id": "link-name",
+      "title": "Links do not have a discernible name"
+     },
+     {
+      "category": "accessibility",
+      "id": "target-size",
+      "title": "Touch targets do not have sufficient size or spacing."
+     },
+     {
+      "category": "best-practices",
+      "id": "third-party-cookies",
+      "title": "Uses third-party cookies"
+     },
+     {
+      "category": "best-practices",
+      "id": "inspector-issues",
+      "title": "Issues were logged in the `Issues` panel in Chrome Devtools"
+     },
+     {
+      "category": "seo",
+      "id": "link-text",
+      "title": "Links do not have descriptive text"
+     }
+    ]
+   },
+   "geo": {
+    "homepage_status": 200,
+    "robots_txt": true,
+    "llms_txt": true,
+    "homepage_h1": 1,
+    "organization_schema": true,
+    "product_schema": false,
+    "same_as": true,
+    "faq_schema": false,
+    "schema_types": [
+     "BreadcrumbList",
+     "EntryPoint",
+     "ImageObject",
+     "ListItem",
+     "Organization",
+     "PropertyValueSpecification",
+     "ReadAction",
+     "SearchAction",
+     "WebPage",
+     "WebSite"
+    ],
+    "ai_bots_blocked": []
+   },
+   "ai_mentions": 0,
+   "ai_named": 2
+  },
+  {
+   "name": "Handshake",
+   "domain": "joinhandshake.co.uk",
+   "url": "https://joinhandshake.co.uk/",
+   "lighthouse": {
+    "label": "Handshake",
+    "url": "https://joinhandshake.co.uk/",
+    "fetched": "2026-10-21T15:23:57.760Z",
+    "performance": 52,
+    "accessibility": 100,
+    "best_practices": 73,
+    "seo": 92,
+    "lcp_s": 13.9,
+    "fcp_s": 2.7,
+    "tbt_ms": 439,
+    "cls": 0.071,
+    "si_s": 7.1,
+    "weight_kb": 2632,
+    "requests": 98,
+    "opportunities": [
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savings_ms": 1650
+     }
+    ],
+    "failing_audits": [
+     {
+      "category": "best-practices",
+      "id": "third-party-cookies",
+      "title": "Uses third-party cookies"
+     },
+     {
+      "category": "best-practices",
+      "id": "errors-in-console",
+      "title": "Browser errors were logged to the console"
+     },
+     {
+      "category": "best-practices",
+      "id": "inspector-issues",
+      "title": "Issues were logged in the `Issues` panel in Chrome Devtools"
+     },
+     {
+      "category": "seo",
+      "id": "link-text",
+      "title": "Links do not have descriptive text"
+     }
+    ]
+   },
+   "geo": {
+    "homepage_status": 200,
+    "robots_txt": true,
+    "llms_txt": false,
+    "homepage_h1": 1,
+    "organization_schema": false,
+    "product_schema": false,
+    "same_as": false,
+    "faq_schema": false,
+    "schema_types": [],
+    "ai_bots_blocked": []
+   },
+   "ai_mentions": 1,
+   "ai_named": 2
+  },
+  {
+   "name": "Symplicity",
+   "domain": "symplicity.com",
+   "url": "https://www.symplicity.com/uk",
+   "lighthouse": {
+    "label": "Symplicity",
+    "url": "https://www.symplicity.com/uk",
+    "fetched": "2026-10-21T15:24:12.070Z",
+    "performance": 60,
+    "accessibility": 70,
+    "best_practices": 73,
+    "seo": 92,
+    "lcp_s": 7.9,
+    "fcp_s": 4.7,
+    "tbt_ms": 140,
+    "cls": 0.002,
+    "si_s": 6.3,
+    "weight_kb": 4133,
+    "requests": 75,
+    "opportunities": [
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savings_ms": 2500
+     },
+     {
+      "id": "unused-css-rules",
+      "title": "Reduce unused CSS",
+      "savings_ms": 600
+     },
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savings_ms": 550
+     }
+    ],
+    "failing_audits": [
+     {
+      "category": "accessibility",
+      "id": "aria-allowed-attr",
+      "title": "`[aria-*]` attributes do not match their roles"
+     },
+     {
+      "category": "accessibility",
+      "id": "aria-hidden-focus",
+      "title": "`[aria-hidden=\"true\"]` elements contain focusable descendents"
+     },
+     {
+      "category": "accessibility",
+      "id": "aria-input-field-name",
+      "title": "ARIA input fields do not have accessible names"
+     },
+     {
+      "category": "accessibility",
+      "id": "aria-required-children",
+      "title": "Elements with an ARIA `[role]` that require children to contain a specific `[role]` are missing some or all of those required children."
+     },
+     {
+      "category": "accessibility",
+      "id": "aria-valid-attr-value",
+      "title": "`[aria-*]` attributes do not have valid values"
+     },
+     {
+      "category": "accessibility",
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio."
+     },
+     {
+      "category": "accessibility",
+      "id": "heading-order",
+      "title": "Heading elements are not in a sequentially-descending order"
+     },
+     {
+      "category": "accessibility",
+      "id": "link-name",
+      "title": "Links do not have a discernible name"
+     },
+     {
+      "category": "accessibility",
+      "id": "landmark-one-main",
+      "title": "Document does not have a main landmark."
+     },
+     {
+      "category": "accessibility",
+      "id": "presentation-role-conflict",
+      "title": "Elements with `role=\"none\"` or `role=\"presentation\"` have conflicts"
+     },
+     {
+      "category": "best-practices",
+      "id": "third-party-cookies",
+      "title": "Uses third-party cookies"
+     },
+     {
+      "category": "best-practices",
+      "id": "errors-in-console",
+      "title": "Browser errors were logged to the console"
+     },
+     {
+      "category": "best-practices",
+      "id": "inspector-issues",
+      "title": "Issues were logged in the `Issues` panel in Chrome Devtools"
+     },
+     {
+      "category": "seo",
+      "id": "link-text",
+      "title": "Links do not have descriptive text"
+     }
+    ]
+   },
+   "geo": {
+    "homepage_status": 200,
+    "robots_txt": true,
+    "llms_txt": false,
+    "homepage_h1": 1,
+    "organization_schema": false,
+    "product_schema": false,
+    "same_as": false,
+    "faq_schema": false,
+    "schema_types": [],
+    "ai_bots_blocked": []
+   },
+   "ai_mentions": 0,
+   "ai_named": 2
+  },
+  {
+   "name": "Abintegro (Access)",
+   "domain": "theaccessgroup.com",
+   "url": "https://www.theaccessgroup.com/en-gb/our-brands/abintegro/",
+   "lighthouse": {
+    "label": "Abintegro (Access)",
+    "url": "https://www.theaccessgroup.com/en-gb/our-brands/abintegro/",
+    "fetched": "2026-10-21T15:24:26.219Z",
+    "performance": 43,
+    "accessibility": 88,
+    "best_practices": 73,
+    "seo": 85,
+    "lcp_s": 18.9,
+    "fcp_s": 5.4,
+    "tbt_ms": 622,
+    "cls": 0,
+    "si_s": 7.0,
+    "weight_kb": 3633,
+    "requests": 140,
+    "opportunities": [
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savings_ms": 3510
+     },
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savings_ms": 1800
+     }
+    ],
+    "failing_audits": [
+     {
+      "category": "accessibility",
+      "id": "button-name",
+      "title": "Buttons do not have an accessible name"
+     },
+     {
+      "category": "accessibility",
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio."
+     },
+     {
+      "category": "accessibility",
+      "id": "image-alt",
+      "title": "Image elements do not have `[alt]` attributes"
+     },
+     {
+      "category": "best-practices",
+      "id": "third-party-cookies",
+      "title": "Uses third-party cookies"
+     },
+     {
+      "category": "best-practices",
+      "id": "errors-in-console",
+      "title": "Browser errors were logged to the console"
+     },
+     {
+      "category": "best-practices",
+      "id": "inspector-issues",
+      "title": "Issues were logged in the `Issues` panel in Chrome Devtools"
+     },
+     {
+      "category": "seo",
+      "id": "crawlable-anchors",
+      "title": "Links are not crawlable"
+     },
+     {
+      "category": "seo",
+      "id": "image-alt",
+      "title": "Image elements do not have `[alt]` attributes"
+     }
+    ]
+   },
+   "geo": {
+    "homepage_status": 200,
+    "robots_txt": true,
+    "llms_txt": true,
+    "homepage_h1": 1,
+    "organization_schema": true,
+    "product_schema": false,
+    "same_as": true,
+    "faq_schema": false,
+    "schema_types": [
+     "BreadcrumbList",
+     "ContactPoint",
+     "ImageObject",
+     "ListItem",
+     "Organization",
+     "Thing",
+     "WebSite"
+    ],
+    "ai_bots_blocked": []
+   },
+   "ai_mentions": 1,
+   "ai_named": 1
+  },
+  {
+   "name": "Prentus",
+   "domain": "prentus.com",
+   "url": "https://prentus.com/",
+   "lighthouse": {
+    "label": "Prentus",
+    "url": "https://prentus.com/",
+    "fetched": "2026-10-21T15:24:42.210Z",
+    "performance": 67,
+    "accessibility": 96,
+    "best_practices": 73,
+    "seo": 100,
+    "lcp_s": 10.5,
+    "fcp_s": 2.8,
+    "tbt_ms": 42,
+    "cls": 0.002,
+    "si_s": 4.9,
+    "weight_kb": 1888,
+    "requests": 55,
+    "opportunities": [
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "savings_ms": 2850
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savings_ms": 1800
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "savings_ms": 600
+     }
+    ],
+    "failing_audits": [
+     {
+      "category": "accessibility",
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio."
+     },
+     {
+      "category": "best-practices",
+      "id": "third-party-cookies",
+      "title": "Uses third-party cookies"
+     },
+     {
+      "category": "best-practices",
+      "id": "errors-in-console",
+      "title": "Browser errors were logged to the console"
+     },
+     {
+      "category": "best-practices",
+      "id": "inspector-issues",
+      "title": "Issues were logged in the `Issues` panel in Chrome Devtools"
+     }
+    ]
+   },
+   "geo": {
+    "homepage_status": 200,
+    "robots_txt": true,
+    "llms_txt": true,
+    "homepage_h1": 1,
+    "organization_schema": true,
+    "product_schema": true,
+    "same_as": true,
+    "faq_schema": true,
+    "schema_types": [
+     "Answer",
+     "FAQPage",
+     "ItemList",
+     "ListItem",
+     "Offer",
+     "Organization",
+     "PriceSpecification",
+     "Question",
+     "SoftwareApplication",
+     "WebPage",
+     "WebSite"
+    ],
+    "ai_bots_blocked": []
+   },
+   "ai_mentions": 1,
+   "ai_named": 1
+  },
+  {
+   "name": "Anthology",
+   "domain": "anthology.com",
+   "url": "https://www.anthology.com/",
+   "lighthouse": {
+    "label": "Anthology",
+    "url": "https://www.anthology.com/",
+    "fetched": "2026-10-21T15:24:58.842Z",
+    "performance": 97,
+    "accessibility": 98,
+    "best_practices": 100,
+    "seo": 100,
+    "lcp_s": 1.7,
+    "fcp_s": 1.5,
+    "tbt_ms": 0,
+    "cls": 0,
+    "si_s": 4.3,
+    "weight_kb": 254,
+    "requests": 9,
+    "opportunities": [
+     {
+      "id": "unused-css-rules",
+      "title": "Reduce unused CSS",
+      "savings_ms": 750
+     },
+     {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "savings_ms": 650
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "savings_ms": 650
+     }
+    ],
+    "failing_audits": [
+     {
+      "category": "accessibility",
+      "id": "landmark-one-main",
+      "title": "Document does not have a main landmark."
+     }
+    ]
+   },
+   "geo": {
+    "homepage_status": 200,
+    "robots_txt": true,
+    "llms_txt": true,
+    "homepage_h1": 0,
+    "organization_schema": false,
+    "product_schema": false,
+    "same_as": false,
+    "faq_schema": false,
+    "schema_types": [],
+    "ai_bots_blocked": []
+   },
+   "ai_mentions": 1,
+   "ai_named": 1
+  }
+ ],
+ "geo": {
+  "score": 43,
+  "score_parts": {
+   "Access": 100,
+   "Entity clarity": 25,
+   "Structured data": 55,
+   "Answer formats": 35,
+   "Authority signals": 25,
+   "Freshness": 20
+  },
+  "checks": [
+   {
+    "check": "AI crawlers can read the site",
+    "status": "pass",
+    "detail": "GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot and others all received the full homepage (HTTP 200), and robots.txt allows all agents."
+   },
+   {
+    "check": "llms.txt discovery file",
+    "status": "pass",
+    "detail": "Hand-written and current: every product page, the company number and the address. One of the best examples in the sector."
+   },
+   {
+    "check": "Organisation identity (entity) markup",
+    "status": "warn",
+    "detail": "Organization schema on every page with legal name and address, but no sameAs links, no “Potential.ly” alternate name and no company number. There's no Wikidata entry either."
+   },
+   {
+    "check": "Brand-name ambiguity",
+    "status": "fail",
+    "detail": "“Potentially” is an everyday adverb. Autocomplete returns its meaning and synonyms, “potential.ly” returns song lyrics, and both branded prompts failed to resolve to the company."
+   },
+   {
+    "check": "Product structured data",
+    "status": "warn",
+    "detail": "SoftwareApplication schema on only 2 pages (/business-schools, /pi-indicator). Pathways, Insight Compass, Portfolio, Skills Capture and CPD have none."
+   },
+   {
+    "check": "FAQ / question-led answers",
+    "status": "fail",
+    "detail": "FAQPage schema on 1 page (/pi-indicator). 0 product pages use question-style headings, the format AI answers lift most easily."
+   },
+   {
+    "check": "Author & expertise signals",
+    "status": "pass",
+    "detail": "Articles carry Article schema with named authors (for example AJ McCaw) and publish dates."
+   },
+   {
+    "check": "Freshness signals",
+    "status": "fail",
+    "detail": "The newest resource article is from 2023-02-13. All 22 sitemap articles date from 2021–2023, many from the platform's corporate-learning era."
+   },
+   {
+    "check": "Third-party footprint",
+    "status": "fail",
+    "detail": "No G2, Capterra, G-Cloud or AlternativeTo profile surfaced. Bett and Wellfound profiles are dated, and client pages still say “Potential.ly” or use white-label names."
+   }
+  ],
+  "prompts": [
+   {
+    "prompt": "Best career readiness platform for universities",
+    "intent": "Category / shortlist",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [
+     "Handshake",
+     "Symplicity",
+     "12twenty",
+     "Prentus",
+     "Suitable",
+     "Forage",
+     "WriteSea",
+     "LoopCV"
+    ],
+    "cited_domains": [
+     "prentus.com",
+     "schoolinks.com",
+     "loopcv.pro",
+     "carahsoft.com",
+     "highereddive.com",
+     "coursera.org",
+     "infobase.com"
+    ],
+    "insight": "Built from vendor “best of” listicles, including one where Prentus ranks itself first. Every platform named is US-led; Potentially isn't on any of the lists."
+   },
+   {
+    "prompt": "ePortfolio platforms for higher education UK",
+    "intent": "ePortfolio",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [
+     "PebblePad"
+    ],
+    "cited_domains": [
+     "ucl.ac.uk",
+     "igi-global.com",
+     "core.ac.uk",
+     "journals.aau.dk",
+     "edina.ac.uk",
+     "emeraldinsight.com",
+     "ascilite.org"
+    ],
+    "insight": "PebblePad is “the most widely used” in UK HE, according to 2006–09 research papers. No current vendor comparison exists, so the category is open."
+   },
+   {
+    "prompt": "Software to run a university employability award",
+    "intent": "Co-curricular award",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [
+     "Abintegro (Access)"
+    ],
+    "cited_domains": [
+     "contractsfinder.service.gov.uk",
+     "theaccessgroup.com",
+     "ukspending.com",
+     "northampton.ac.uk",
+     "deakin.edu.au",
+     "universityofgalway.ie",
+     "uq.edu.au"
+    ],
+    "insight": "Abintegro is named from public tenders. One tender asks for “self-led pathways tied to awards and graduate attributes”, which is Pathways, but BCU's Graduate+ on Potentially isn't found."
+   },
+   {
+    "prompt": "How to map skills across the curriculum in a university",
+    "intent": "Skills capture / how-to",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [],
+    "cited_domains": [
+     "une.edu.au",
+     "iated.org",
+     "emerald.com",
+     "adelaide.edu.au",
+     "core.ac.uk",
+     "auckland.ac.nz",
+     "westernsydney.edu.au",
+     "northumbria.ac.uk"
+    ],
+    "insight": "Answered with spreadsheet methods from Australian universities. LMS Skills Capture (“without a two-year mapping project”) solves this exact pain, but there's no how-to content for engines to cite."
+   },
+   {
+    "prompt": "Career readiness self-assessment based on the NACE competencies",
+    "intent": "Differentiator",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [],
+    "cited_domains": [
+     "wooster.edu",
+     "marietta.edu",
+     "indiana.edu",
+     "wvu.edu",
+     "uh.edu",
+     "fitchburgstate.edu",
+     "trine.edu",
+     "bemidjistate.edu"
+    ],
+    "insight": "Built from US universities' PDF self-assessments and NACE's own tool. Potentially's ready-made NACE assessment and its 2021 NACE guide don't surface."
+   },
+   {
+    "prompt": "Track student skills inside Canvas or Blackboard",
+    "intent": "LMS integration",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [
+     "Anthology Outcomes",
+     "RCampus iRubric"
+    ],
+    "cited_domains": [
+     "canvaslms.com",
+     "anthology.com",
+     "rcampus.com",
+     "uci.edu",
+     "stevens.edu",
+     "ualberta.ca"
+    ],
+    "insight": "The engine concluded that “neither has a dedicated skills-tracking feature” and pointed to Anthology and RCampus. That's the gap Potentially fills over LTI 1.3."
+   },
+   {
+    "prompt": "Researcher development platform mapped to Vitae RDF",
+    "intent": "CPD / researcher",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [],
+    "cited_domains": [
+     "swansea.ac.uk",
+     "vitae.ac.uk",
+     "wlv.ac.uk"
+    ],
+    "insight": "The engine said it “did not find a single researcher development platform”, only Vitae's RDF Planner, although /cpd/researcher-development describes exactly that."
+   },
+   {
+    "prompt": "PebblePad alternatives",
+    "intent": "Switching",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [
+     "PebblePad",
+     "D2L ePortfolio",
+     "Canvas ePortfolio",
+     "Blackboard Portfolios",
+     "Mahara"
+    ],
+    "cited_domains": [
+     "alternativeto.net",
+     "uwaterloo.ca",
+     "liverpool.ac.uk",
+     "shu.ac.uk",
+     "durham.ac.uk",
+     "leeds.ac.uk",
+     "open.ac.uk",
+     "griffith.edu.au"
+    ],
+    "insight": "Waterloo is dropping PebblePad in July 2027 over cost. Answers list LMS-native portfolios and Google Sites; Potentially (seven portfolio types inside the LMS) has no AlternativeTo listing."
+   },
+   {
+    "prompt": "Careers service software for UK universities, alternatives to Handshake",
+    "intent": "Careers services",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": false,
+    "rivals_named": [
+     "Symplicity CareerHub",
+     "Handshake"
+    ],
+    "cited_domains": [
+     "digitalmarketplace.service.gov.uk",
+     "prnewswire.co.uk",
+     "joinhandshake.co.uk",
+     "liverpool.ac.uk",
+     "fenews.co.uk",
+     "alternativeto.net",
+     "tudublin.ie"
+    ],
+    "insight": "Symplicity is found through its G-Cloud listings (£10,800 licence) and press releases, Handshake through UK university news. Nothing equivalent surfaced for Potentially."
+   },
+   {
+    "prompt": "Potentially skills and career readiness platform for higher education",
+    "intent": "Branded / entity",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": true,
+    "rivals_named": [
+     "Am I Job Ready",
+     "Pearson",
+     "PeopleGrove",
+     "InStage"
+    ],
+    "cited_domains": [
+     "ecampusnews.com",
+     "campusreview.com.au",
+     "pearson.com",
+     "peoplegrove.com",
+     "asu.edu",
+     "unl.edu",
+     "microsoft.com"
+    ],
+    "insight": "Entity confusion: “Potentially” was read as an ordinary word. The engine said the query “didn't name a specific platform” and listed four other vendors."
+   },
+   {
+    "prompt": "Potential.ly reviews university",
+    "intent": "Branded / reputation",
+    "brand_cited": false,
+    "brand_mentioned": false,
+    "entity_confused": true,
+    "rivals_named": [],
+    "cited_domains": [
+     "whatuni.com",
+     "iagora.com",
+     "collegedunia.com",
+     "glassdoor.co.in",
+     "gust.com",
+     "linkedin.com"
+    ],
+    "insight": "“I couldn't find anything about Potential.ly.” The engine returned student university-review sites instead, because there's no G2, Capterra or similar profile to find."
+   },
+   {
+    "prompt": "What platform is the Jisc digital capability discovery tool built on",
+    "intent": "Proof point",
+    "brand_cited": false,
+    "brand_mentioned": true,
+    "entity_confused": false,
+    "rivals_named": [],
+    "cited_domains": [
+     "jiscinvolve.org",
+     "find-tender.service.gov.uk",
+     "sussex.ac.uk",
+     "canterbury.ac.uk",
+     "derby.ac.uk",
+     "st-andrews.ac.uk",
+     "stotles.com"
+    ],
+    "insight": "The only prompt that names Potentially, via Jisc's 2018 blog and tender notices. Even here the engine couldn't confirm that “Potential.ly” and “Potentially” are the same company."
+   }
+  ],
+  "engine_note": "12 buyer-style prompts run through one AI answer engine with live web search on 21 Oct 2026. Directional only: one engine, one run. Semrush AI Visibility (ChatGPT, Google AI Overviews, Perplexity, Gemini) replaces this at scale once n8n is connected."
+ },
+ "keywords": [
+  {
+   "cluster": "Career readiness",
+   "terms": [
+    {
+     "term": "career readiness platform",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/resources/what-is-career-readiness",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "what are career readiness skills",
+     "intent": "Informational",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "what is career readiness",
+     "intent": "Informational",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/resources/what-is-career-readiness",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "career readiness assessment",
+     "intent": "Product / category",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/insight-compass/frameworks",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "career readiness assessment tool",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/insight-compass/frameworks",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "career readiness for students",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/resources/what-is-career-readiness",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "nace career readiness competencies",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/insight-compass/frameworks",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "nace career readiness competencies self assessment",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/insight-compass/frameworks",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "nace career readiness competencies assessment",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/insight-compass/frameworks",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "nace career readiness competencies framework",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/insight-compass/frameworks",
+     "volume": null,
+     "position": null
+    }
+   ]
+  },
+  {
+   "cluster": "ePortfolios",
+   "terms": [
+    {
+     "term": "eportfolio platforms",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "best portfolio platforms",
+     "intent": "Comparison",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "eportfolio software",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "e portfolio software for students",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/teaching-learning/portfolio",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "e portfolio software for education",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "learning portfolio",
+     "intent": "Product / category",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/teaching-learning/portfolio",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "learning portfolio design",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/teaching-learning/portfolio",
+     "volume": null,
+     "position": null
+    }
+   ]
+  },
+  {
+   "cluster": "Co-curricular awards",
+   "terms": [
+    {
+     "term": "employability award university of westminster",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "university employability award",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "what is a university award",
+     "intent": "Informational",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/resources/potential-ly-101-building-a-scalable-award-structure",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "co-curricular record",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/pathways",
+     "volume": null,
+     "position": null
+    }
+   ]
+  },
+  {
+   "cluster": "Skills in the curriculum",
+   "terms": [
+    {
+     "term": "what is skill mapping",
+     "intent": "Informational",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/teaching-learning/skills-capture",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "graduate attributes",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "competency framework for students",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/resources/how-to-use-the-nace-competency-framework-for-your-university",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "ai competency framework for students",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "digital competence framework for students",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "skills evidence",
+     "intent": "Product / category",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/teaching-learning",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "skills evidence framework",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/teaching-learning",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "skills assessment evidence guide",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "communication skills evidence",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/teaching-learning",
+     "volume": null,
+     "position": null
+    }
+   ]
+  },
+  {
+   "cluster": "Careers service software",
+   "terms": [
+    {
+     "term": "career services software",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/career-services",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "university careers portal",
+     "intent": "Navigational / support",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "university careers login",
+     "intent": "Navigational / support",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "career services platform",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/career-services",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "career development platform",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/cpd/researcher-development",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "career center platform",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "handshake career services platform",
+     "intent": "Comparison",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "employment platform services",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "career management system",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "career management system login portal",
+     "intent": "Navigational / support",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    }
+   ]
+  },
+  {
+   "cluster": "CPD & researcher development",
+   "terms": [
+    {
+     "term": "cpd platform",
+     "intent": "Product / category",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/cpd",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "cpd tracking software",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "cpd tracking app",
+     "intent": "Navigational / support",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "cpd tracking system",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "researcher development framework",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/cpd/researcher-development",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "researcher development framework vitae",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "researcher development framework uk",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/cpd/researcher-development",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "vitae rdf",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/cpd/researcher-development",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "vitae rdf framework",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "vitae rdf domains",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    }
+   ]
+  },
+  {
+   "cluster": "Self-assessment & 360",
+   "terms": [
+    {
+     "term": "360 degree feedback for students",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "self assessment for students",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/insight-compass",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "self evaluation for students",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "self assessment tools for students",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "self assessment test for students",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "strengths assessment",
+     "intent": "Product / category",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/pi-indicator",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "strengths assessment tool",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/pi-indicator",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "strengths assessment test",
+     "intent": "Product / category",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/pi-indicator",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "personality test for students",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/pi-indicator",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "personality test for students career",
+     "intent": "Product / category",
+     "coverage": "Gap",
+     "best_page": null,
+     "volume": null,
+     "position": null
+    }
+   ]
+  },
+  {
+   "cluster": "Brand",
+   "terms": [
+    {
+     "term": "potential ly bcu",
+     "intent": "Product / category",
+     "coverage": "Partial",
+     "best_page": "https://www.potential.ly/resources/potential-ly-101-building-a-scalable-award-structure",
+     "volume": null,
+     "position": null
+    },
+    {
+     "term": "potentially platform",
+     "intent": "Product / category",
+     "coverage": "Covered",
+     "best_page": "https://www.potential.ly/resources/potentially-a-learning-platform",
+     "volume": null,
+     "position": null
+    }
+   ]
+  }
+ ],
+ "ga4": {
+  "status": "pending",
+  "metrics": [
+   "Sessions",
+   "Organic sessions",
+   "AI referral sessions",
+   "Demo requests",
+   "Case-study views",
+   "Resource downloads"
+  ]
+ },
+ "semrush": {
+  "status": "pending",
+  "metrics": [
+   "AI Visibility score",
+   "Brand mentions",
+   "Cited pages",
+   "Share of voice",
+   "Organic keywords",
+   "Avg. position"
+  ]
+ }
+}

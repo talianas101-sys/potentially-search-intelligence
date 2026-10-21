@@ -1,0 +1,737 @@
+{
+  "name": "Potentially Search Intelligence \u2014 weekly report",
+  "nodes": [
+    {
+      "id": "826afe1d-ab7f-5fdb-8ae4-b6e686c95364",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 6,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "name": "Weekly schedule (Mon 06:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "id": "e39bfc98-a90e-5da3-a1a9-f9c5ae8ae732",
+      "parameters": {},
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        420
+      ]
+    },
+    {
+      "id": "1f225e32-b757-50bf-9f1e-7f61d4fc9115",
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"domain\": \"www.potential.ly\",\n  \"dashboard_url\": \"https://potentially-search-intelligence.vercel.app\",\n  \"github_owner\": \"talianas101-sys\",\n  \"github_repo\": \"potentially-search-intelligence\",\n  \"report_path\": \"data/report.json\",\n  \"max_pages\": 800,\n  \"ga4_property_id\": \"REPLACE_WITH_GA4_PROPERTY_ID\",\n  \"semrush_database\": \"uk\",\n  \"notify_email\": \"tali.anas.uk@gmail.com\",\n  \"key_pages\": [\n    {\n      \"label\": \"Homepage\",\n      \"url\": \"https://www.potential.ly/\"\n    },\n    {\n      \"label\": \"Teaching & Learning\",\n      \"url\": \"https://www.potential.ly/teaching-learning\"\n    },\n    {\n      \"label\": \"LMS Skills Capture\",\n      \"url\": \"https://www.potential.ly/teaching-learning/skills-capture\"\n    },\n    {\n      \"label\": \"Portfolio Learning\",\n      \"url\": \"https://www.potential.ly/teaching-learning/portfolio\"\n    },\n    {\n      \"label\": \"Pathways (awards)\",\n      \"url\": \"https://www.potential.ly/pathways\"\n    },\n    {\n      \"label\": \"Insight Compass\",\n      \"url\": \"https://www.potential.ly/insight-compass\"\n    },\n    {\n      \"label\": \"Career readiness (NACE)\",\n      \"url\": \"https://www.potential.ly/insight-compass/frameworks\"\n    },\n    {\n      \"label\": \"Career Services\",\n      \"url\": \"https://www.potential.ly/career-services\"\n    },\n    {\n      \"label\": \"CPD\",\n      \"url\": \"https://www.potential.ly/cpd\"\n    },\n    {\n      \"label\": \"Integrations\",\n      \"url\": \"https://www.potential.ly/integrations\"\n    },\n    {\n      \"label\": \"Case studies\",\n      \"url\": \"https://www.potential.ly/case-studies\"\n    },\n    {\n      \"label\": \"Contact / demo\",\n      \"url\": \"https://www.potential.ly/contact\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "id": "33604aa3-754e-5dcd-8239-8f09aa52c6fd",
+      "parameters": {
+        "url": "={{ 'https://' + $json.domain + '/sitemap.xml' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "name": "Get sitemap index",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "id": "f2200fcf-a3be-5cdd-939f-84b2fcccd010",
+      "parameters": {
+        "jsCode": "// potential.ly publishes a single <urlset> sitemap. If it ever becomes a <sitemapindex>, follow the children instead.\nconst xml = $input.first().json.data || '';\nconst self = 'https://' + $('Config').first().json.domain + '/sitemap.xml';\nif (!/<sitemapindex/i.test(xml)) return [{ json: { sitemap: self } }];\nconst locs = [...xml.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m => m[1].replace(/^http:\\/\\//, 'https://'));\nreturn locs.map(sitemap => ({ json: { sitemap } }));"
+      },
+      "name": "Extract sitemap URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "id": "0e5f4fb1-dfb5-500e-bf37-ee4c21a3b21c",
+      "parameters": {
+        "url": "={{ $json.sitemap }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "name": "Get child sitemaps",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        300
+      ]
+    },
+    {
+      "id": "0c2aa9ec-4be1-591f-8c84-d34863485d89",
+      "parameters": {
+        "jsCode": "// Every <loc> from the child sitemaps, tagged with its section, de-duplicated, capped by config.max_pages\nconst cfg = $('Config').first().json;\nconst out = []; const seen = new Set();\n$input.all().forEach((item, idx) => {\n  const xml = item.json.data || '';\n  for (const m of xml.matchAll(/<url>\\s*<loc>([^<]+)<\\/loc>(?:\\s*<lastmod>([^<]+)<\\/lastmod>)?/g)) {\n    const url = m[1].replace(/^http:\\/\\//, 'https://');\n    const path = url.replace(/^https?:\\/\\/[^/]+/, '').replace(/^\\/|\\/$/g, '');\n    const section = path.startsWith('resources/') ? 'resources' : ['privacy', 'terms', 'accessibility', 'help'].includes(path) ? 'legal' : 'page';\n    if (seen.has(url)) continue;\n    seen.add(url);\n    out.push({ json: { url, section, lastmod: m[2] || null } });\n  }\n});\nreturn out.slice(0, cfg.max_pages || 800);"
+      },
+      "name": "List page URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        300
+      ]
+    },
+    {
+      "id": "7198e526-8f79-5166-b62b-03f26b3c23ee",
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 5,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "name": "Fetch page HTML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "03fe27d9-c0b3-53c9-b39f-8cd7ed1abe8e",
+      "parameters": {
+        "jsCode": "// Parse each fetched page and roll the results up into the dashboard's crawl fields.\nconst pages = $('List page URLs').all().map(i => i.json);\nconst responses = $input.all().map(i => i.json);\nconst pick = (re, s) => { const m = s.match(re); return m ? m[1].trim() : ''; };\nconst rows = responses.map((r, i) => {\n  const p = pages[i] || {};\n  const html = typeof r.body === 'string' ? r.body : (typeof r.data === 'string' ? r.data : '');\n  const status = r.statusCode || (html ? 200 : 0);\n  const title = pick(/<title[^>]*>([^<]*)<\\/title>/i, html);\n  const meta = pick(/<meta\\s+name=[\"']description[\"']\\s+content=[\"']([^\"']*)[\"']/i, html);\n  const h1 = (html.match(/<h1[\\s>]/gi) || []).length;\n  const types = [...html.matchAll(/\"@type\"\\s*:\\s*\"([A-Za-z]+)\"/g)].map(m => m[1]);\n  const text = html.replace(/<script[\\s\\S]*?<\\/script>|<style[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');\n  const words = (text.match(/[A-Za-z0-9\u2019']+/g) || []).length;\n  const imgs = (html.match(/<img\\b/gi) || []).length;\n  const imgsNoAlt = (html.match(/<img\\b(?![^>]*\\balt=[\"'][^\"']+[\"'])[^>]*>/gi) || []).length;\n  const faq = types.includes('FAQPage') || /<h[23][^>]*>[^<]*(frequently asked|FAQ)/i.test(html);\n  const author = pick(/<meta\\s+name=[\"']author[\"']\\s+content=[\"']([^\"']*)[\"']/i, html);\n  const qheads = (html.match(/<h[23][^>]*>[^<]*\\?\\s*<\\/h[23]>/gi) || []).length;\n  return { url: p.url, section: p.section, status, title, title_len: title.length, meta_desc_len: meta.length,\n           h1, types: [...new Set(types)], words, imgs, imgsNoAlt, faq, author, qheads };\n});\nconst ok = rows.filter(r => r.status === 200 && r.title);\nconst label = { page: 'Product & company pages', resources: 'Resources (articles)' };\nconst sections = ['page', 'resources'].map(s => {\n  const L = ok.filter(r => r.section === s); const n = L.length || 1;\n  return { section: s, label: label[s], pages: L.length,\n    missing_meta: L.filter(r => !r.meta_desc_len).length, long_title: L.filter(r => r.title_len > 60).length,\n    missing_h1: L.filter(r => !r.h1).length, multi_h1: L.filter(r => r.h1 > 1).length,\n    thin: L.filter(r => r.words < 300).length, faq: L.filter(r => r.faq).length,\n    question_headings: L.filter(r => r.qheads).length, no_brand_title: L.filter(r => !/Potentially/.test(r.title)).length,\n    imgs: L.reduce((a, r) => a + r.imgs, 0), imgs_noalt: L.reduce((a, r) => a + r.imgsNoAlt, 0),\n    avg_words: Math.round(L.reduce((a, r) => a + r.words, 0) / n), avg_ms: 0 };\n});\nconst WANTED = ['Organization', 'SoftwareApplication', 'FAQPage', 'Review', 'Article', 'Person', 'Event', 'VideoObject', 'HowTo', 'BreadcrumbList'];\nconst schema = WANTED.map(t => ({ type: t, pages: ok.filter(r => r.types.includes(t)).length }));\n// 403s are rate limiting of the crawler, not real errors (the same URLs return 200 to Googlebot)\nconst errors = rows.filter(r => r.status >= 500 || r.status === 404 || r.status === 0).map(r => ({ url: r.url, issue: `Returns HTTP ${r.status || 'timeout'}`, section: r.section }));\nreturn [{ json: { crawl: { urls_crawled: rows.length, html_pages: ok.length, sections, schema, errors,\n  missing_meta_total: sections.reduce((a, s) => a + s.missing_meta, 0),\n  multi_h1: sections.reduce((a, s) => a + s.multi_h1, 0), missing_h1: sections.reduce((a, s) => a + s.missing_h1, 0),\n  pages_total_checked: sections.reduce((a, s) => a + s.pages, 0) } } }];"
+      },
+      "name": "Analyse crawl",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        300
+      ]
+    },
+    {
+      "id": "010ad873-51a3-5661-ab6c-f7da1d41d924",
+      "parameters": {
+        "jsCode": "return $('Config').first().json.key_pages.map(p => ({ json: p }));"
+      },
+      "name": "Key pages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        300
+      ]
+    },
+    {
+      "id": "93d169cc-a7b7-5e45-bfbb-74a6478603ed",
+      "parameters": {
+        "url": "https://www.googleapis.com/pagespeedonline/v5/runPagespeed",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.url }}"
+            },
+            {
+              "name": "strategy",
+              "value": "mobile"
+            },
+            {
+              "name": "category",
+              "value": "performance"
+            },
+            {
+              "name": "category",
+              "value": "accessibility"
+            },
+            {
+              "name": "category",
+              "value": "best-practices"
+            },
+            {
+              "name": "category",
+              "value": "seo"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          }
+        }
+      },
+      "name": "PageSpeed Insights (mobile)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "notes": "Credential: Query Auth \u2192 name `key`, value = Google PageSpeed Insights API key"
+    },
+    {
+      "id": "c5bea820-e514-51cb-a6b4-bedb11e5fc98",
+      "parameters": {
+        "jsCode": "// PageSpeed Insights responses \u2192 the dashboard's lighthouse[] rows. Failed calls are skipped (previous values are kept).\nconst pages = $('Key pages').all().map(i => i.json);\nconst rows = [];\n$input.all().forEach((item, i) => {\n  const lr = item.json.lighthouseResult;\n  if (!lr || !lr.categories) return;\n  const c = lr.categories, a = lr.audits || {};\n  const s = k => c[k] && c[k].score != null ? Math.round(c[k].score * 100) : null;\n  const nv = k => (a[k] && a[k].numericValue) || 0;\n  // Lighthouse 13 reports most speed wins as \"insights\" with metricSavings rather than overallSavingsMs\n  const opportunities = ((c.performance && c.performance.auditRefs) || [])\n    .map(ref => [ref.id, a[ref.id] || {}])\n    .filter(([, au]) => au.score != null && au.score < 0.9)\n    .map(([id, au]) => { const ms = au.metricSavings || {}; return { id, title: au.title,\n      savings_ms: Math.round(Math.max(ms.LCP || 0, ms.FCP || 0, (au.details && au.details.overallSavingsMs) || 0)) }; })\n    .filter(o => o.savings_ms >= 300)\n    .sort((x, y) => y.savings_ms - x.savings_ms).slice(0, 6);\n  const failing_audits = [];\n  for (const cat of ['accessibility', 'best-practices', 'seo']) {\n    for (const ref of (c[cat] && c[cat].auditRefs) || []) {\n      const au = a[ref.id];\n      if (ref.weight > 0 && au && au.score !== null && au.score < 1) failing_audits.push({ category: cat, id: ref.id, title: au.title });\n    }\n  }\n  rows.push({ label: pages[i].label, url: pages[i].url, fetched: lr.fetchTime,\n    performance: s('performance'), accessibility: s('accessibility'), best_practices: s('best-practices'), seo: s('seo'),\n    lcp_s: +(nv('largest-contentful-paint') / 1000).toFixed(1), fcp_s: +(nv('first-contentful-paint') / 1000).toFixed(1),\n    tbt_ms: Math.round(nv('total-blocking-time')), cls: +nv('cumulative-layout-shift').toFixed(3),\n    si_s: +(nv('speed-index') / 1000).toFixed(1), weight_kb: Math.round(nv('total-byte-weight') / 1024),\n    requests: ((a['network-requests'] || {}).details || {}).items ? a['network-requests'].details.items.length : 0,\n    opportunities, failing_audits });\n});\nreturn [{ json: { lighthouse: rows } }];"
+      },
+      "name": "Summarise Lighthouse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        300
+      ]
+    },
+    {
+      "id": "e2c17a5f-e742-5165-a9f7-41f5ff198c71",
+      "parameters": {
+        "url": "https://api.semrush.com/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "type",
+              "value": "domain_organic"
+            },
+            {
+              "name": "domain",
+              "value": "={{ $('Config').first().json.domain }}"
+            },
+            {
+              "name": "database",
+              "value": "={{ $('Config').first().json.semrush_database }}"
+            },
+            {
+              "name": "display_limit",
+              "value": "500"
+            },
+            {
+              "name": "export_columns",
+              "value": "Ph,Po,Nq,Ur"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "name": "Semrush organic keywords",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        300
+      ],
+      "disabled": true,
+      "onError": "continueRegularOutput",
+      "notes": "Enable after adding a Query Auth credential: name `key`, value = Semrush API key"
+    },
+    {
+      "id": "aba51618-ae42-56fe-9b33-737791d1ca5e",
+      "parameters": {
+        "jsCode": "// Semrush domain_organic export (semicolon CSV) \u2192 keyword volume + position lookup\nconst csv = $input.first().json.data || '';\nconst lines = csv.trim().split(/\\r?\\n/);\nconst head = (lines.shift() || '').split(';');\nconst rows = lines.map(l => Object.fromEntries(l.split(';').map((v, i) => [head[i], v])));\nreturn [{ json: { semrush: { rows: rows.map(r => ({ term: r.Keyword, position: +r.Position, volume: +r['Search Volume'], url: r.Url })) } } }];"
+      },
+      "name": "Parse Semrush",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        300
+      ],
+      "disabled": true
+    },
+    {
+      "id": "e46c7e45-be32-568a-89f1-b032a254d7f9",
+      "parameters": {
+        "method": "POST",
+        "url": "=https://analyticsdata.googleapis.com/v1beta/properties/{{ $('Config').first().json.ga4_property_id }}:runReport",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAnalyticsOAuth2",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"dateRanges\": [\n    {\n      \"startDate\": \"28daysAgo\",\n      \"endDate\": \"yesterday\"\n    }\n  ],\n  \"dimensions\": [\n    {\n      \"name\": \"sessionSource\"\n    }\n  ],\n  \"metrics\": [\n    {\n      \"name\": \"sessions\"\n    },\n    {\n      \"name\": \"keyEvents\"\n    }\n  ],\n  \"limit\": 250\n}",
+        "options": {}
+      },
+      "name": "GA4 runReport",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3120,
+        300
+      ],
+      "disabled": true,
+      "onError": "continueRegularOutput",
+      "notes": "Enable after connecting a Google Analytics OAuth2 credential and setting ga4_property_id in Config"
+    },
+    {
+      "id": "a1992f4d-34bb-572f-ab61-d9bf18a1832f",
+      "parameters": {
+        "jsCode": "// GA4 runReport \u2192 sessions by channel, AI-referral sessions and key events\nconst r = $input.first().json;\nconst rows = (r.rows || []).map(x => ({ source: x.dimensionValues[0].value, sessions: +x.metricValues[0].value, keyEvents: +x.metricValues[1].value }));\nconst AI = /chatgpt|openai|perplexity|gemini|copilot|claude/i;\nconst sum = (L, k) => L.reduce((a, x) => a + x[k], 0);\nreturn [{ json: { ga4: { sessions: sum(rows, 'sessions'), ai_referral_sessions: sum(rows.filter(x => AI.test(x.source)), 'sessions'),\n  key_events: sum(rows, 'keyEvents'), top_sources: rows.sort((a, b) => b.sessions - a.sessions).slice(0, 10) } } }];"
+      },
+      "name": "Parse GA4",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3360,
+        300
+      ],
+      "disabled": true
+    },
+    {
+      "id": "e992cc36-8db8-5e46-851b-d40f1a63a0a7",
+      "parameters": {
+        "url": "={{ $('Config').first().json.dashboard_url }}/data/report.json",
+        "options": {}
+      },
+      "name": "Get current report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3600,
+        300
+      ]
+    },
+    {
+      "id": "84e8d06a-23e5-5c41-b73c-a9c04b9c2711",
+      "parameters": {
+        "jsCode": "// Merge this week's measurements into the currently published report.json.\n// Editorial layers (GEO prompt tests, competitors, keywords) are kept; measured layers are replaced.\nconst cur = $('Get current report').first().json;\nconst report = JSON.parse(JSON.stringify(cur));\nconst today = new Date().toISOString().slice(0, 10);\nconst safe = (name, key) => { try { const j = $(name).first().json; return j && j[key] ? j[key] : null; } catch (e) { return null; } };\n\nconst crawl = safe('Analyse crawl', 'crawl');\nconst lh = safe('Summarise Lighthouse', 'lighthouse');\nconst semrush = safe('Parse Semrush', 'semrush');\nconst ga4 = safe('Parse GA4', 'ga4');\nconst changes = [];\n\nif (crawl && crawl.urls_crawled) {\n  const prevErr = report.kpis.server_errors;\n  report.sections = crawl.sections;\n  report.schema = crawl.schema;\n  Object.assign(report.kpis, { urls_crawled: crawl.urls_crawled, html_pages: crawl.html_pages, server_errors: crawl.errors.length,\n    missing_meta_total: crawl.missing_meta_total, pages_total_checked: crawl.pages_total_checked,\n    multi_h1: crawl.multi_h1, missing_h1: crawl.missing_h1 });\n  report.meta.sources.crawl.note = `n8n weekly crawl, ${today}`;\n  if (crawl.errors.length !== prevErr) changes.push(`Server errors: ${prevErr} \u2192 ${crawl.errors.length}`);\n}\nif (lh && lh.length) {\n  const byUrl = Object.fromEntries(lh.map(r => [r.url, r]));\n  report.lighthouse = report.lighthouse.map(r => byUrl[r.url] || r);\n  const ok = report.lighthouse.filter(r => r.performance != null);\n  const avg = k => Math.round(ok.reduce((a, r) => a + r[k], 0) / ok.length);\n  const median = L => { const v = [...L].sort((x, y) => x - y), m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };\n  const prevPerf = report.kpis.avg_mobile_performance;\n  Object.assign(report.kpis, { avg_mobile_performance: avg('performance'), avg_accessibility: avg('accessibility'),\n    avg_best_practices: avg('best_practices'), avg_seo: avg('seo'),\n    worst_lcp_s: Math.max(...ok.map(r => r.lcp_s)), median_lcp_s: +median(ok.map(r => r.lcp_s)).toFixed(1),\n    median_weight_mb: +(median(ok.map(r => r.weight_kb)) / 1024).toFixed(1), max_weight_mb: +(Math.max(...ok.map(r => r.weight_kb)) / 1024).toFixed(1) });\n  report.meta.sources.lighthouse.note = `PageSpeed Insights via n8n, ${today}`;\n  if (report.kpis.avg_mobile_performance !== prevPerf) changes.push(`Mobile performance: ${prevPerf} \u2192 ${report.kpis.avg_mobile_performance}`);\n}\nif (semrush && semrush.rows) {\n  const look = Object.fromEntries(semrush.rows.map(r => [r.term.toLowerCase(), r]));\n  report.keywords.forEach(c => c.terms.forEach(t => { const m = look[t.term.toLowerCase()]; if (m) { t.volume = m.volume; t.position = m.position; } }));\n  report.semrush.status = 'live'; report.semrush.data = { tracked_keywords: semrush.rows.length };\n  report.meta.sources.semrush.status = 'live'; report.meta.sources.semrush.note = `Semrush via n8n, ${today}`;\n}\nif (ga4) {\n  report.ga4 = { ...report.ga4, status: 'live', data: ga4 };\n  report.meta.sources.ga4.status = 'live'; report.meta.sources.ga4.note = `GA4 Data API via n8n, ${today}`;\n}\nreport.meta.snapshot_date = today;\nconst content = JSON.stringify(report, null, 1);\nreturn [{ json: { content, changes, summary: changes.length ? changes.join('\\n') : 'No headline changes this week.' } }];"
+      },
+      "name": "Build report.json",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3840,
+        300
+      ]
+    },
+    {
+      "id": "0811ddfd-4052-560f-ab3a-770b97dcc3fa",
+      "parameters": {
+        "resource": "file",
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "value": "talianas101-sys",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "potentially-search-intelligence",
+          "mode": "name"
+        },
+        "filePath": "data/report.json",
+        "fileContent": "={{ $json.content }}",
+        "commitMessage": "=chore(data): weekly report refresh {{ $now.toFormat('yyyy-LL-dd') }}"
+      },
+      "name": "Commit to GitHub",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        4080,
+        300
+      ],
+      "notes": "Credential: GitHub API (fine-grained token, Contents: write on this repo). Vercel redeploys on push."
+    },
+    {
+      "id": "ec8aad28-bad0-5578-82ec-3b0e4e590fbd",
+      "parameters": {
+        "sendTo": "={{ $('Config').first().json.notify_email }}",
+        "subject": "=Potentially Search Intelligence \u2014 weekly refresh {{ $now.toFormat('d LLL yyyy') }}",
+        "emailType": "text",
+        "message": "={{ $('Build report.json').first().json.summary }}\n\nDashboard: {{ $('Config').first().json.dashboard_url }}",
+        "options": {}
+      },
+      "name": "Email summary",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4320,
+        300
+      ],
+      "disabled": true,
+      "notes": "Enable after connecting Gmail OAuth2"
+    },
+    {
+      "id": "e9d5198b-60dc-5cc2-9e12-fede078a1dcd",
+      "parameters": {
+        "content": "## Potentially Search Intelligence: weekly backend\nRebuilds `data/report.json` for the dashboard every Monday 06:00, commits it to GitHub, and Vercel redeploys.\n\n**Live now:** crawl + Lighthouse.\n**Placeholders:** Semrush and GA4 nodes are disabled until credentials are added.",
+        "width": 440,
+        "height": 220,
+        "color": 4
+      },
+      "name": "Note 20",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -60
+      ]
+    },
+    {
+      "id": "41083453-abac-57e0-aaef-fa2c5aa130ab",
+      "parameters": {
+        "content": "### 1 \u00b7 Site crawl\nsitemap.xml \u2192 every URL (5 req/s) \u2192 titles, meta descriptions, H1s, schema, word count, alt text",
+        "width": 1400,
+        "height": 300,
+        "color": 7
+      },
+      "name": "Note 21",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        440,
+        160
+      ]
+    },
+    {
+      "id": "afe819c7-86c3-5755-a186-c954e94541bd",
+      "parameters": {
+        "content": "### 2 \u00b7 Lighthouse\nPageSpeed Insights API, mobile, 12 key pages. Needs a Google API key (Query Auth `key`)",
+        "width": 680,
+        "height": 300,
+        "color": 5
+      },
+      "name": "Note 22",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1880,
+        160
+      ]
+    },
+    {
+      "id": "63ea75d8-7b48-5c2c-9666-9c526abbc114",
+      "parameters": {
+        "content": "### 3 \u00b7 Semrush (placeholder)\nOrganic keywords, volumes and positions. Enable + add API key",
+        "width": 440,
+        "height": 300,
+        "color": 3
+      },
+      "name": "Note 23",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2600,
+        160
+      ]
+    },
+    {
+      "id": "61a8c753-9ee9-5f10-b582-a20644d4e887",
+      "parameters": {
+        "content": "### 4 \u00b7 GA4 (placeholder)\nSessions, AI-referral sources, key events. Enable + connect OAuth",
+        "width": 440,
+        "height": 300,
+        "color": 3
+      },
+      "name": "Note 24",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3080,
+        160
+      ]
+    },
+    {
+      "id": "180f8a29-a1ef-57fd-8b02-f45a7cc7af04",
+      "parameters": {
+        "content": "### 5 \u00b7 Publish\nMerge into the live report \u2192 commit to GitHub \u2192 Vercel redeploys \u2192 email summary",
+        "width": 920,
+        "height": 300,
+        "color": 6
+      },
+      "name": "Note 25",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3560,
+        160
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly schedule (Mon 06:00)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Get sitemap index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get sitemap index": {
+      "main": [
+        [
+          {
+            "node": "Extract sitemap URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract sitemap URLs": {
+      "main": [
+        [
+          {
+            "node": "Get child sitemaps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get child sitemaps": {
+      "main": [
+        [
+          {
+            "node": "List page URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List page URLs": {
+      "main": [
+        [
+          {
+            "node": "Fetch page HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch page HTML": {
+      "main": [
+        [
+          {
+            "node": "Analyse crawl",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyse crawl": {
+      "main": [
+        [
+          {
+            "node": "Key pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Key pages": {
+      "main": [
+        [
+          {
+            "node": "PageSpeed Insights (mobile)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PageSpeed Insights (mobile)": {
+      "main": [
+        [
+          {
+            "node": "Summarise Lighthouse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise Lighthouse": {
+      "main": [
+        [
+          {
+            "node": "Semrush organic keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Semrush organic keywords": {
+      "main": [
+        [
+          {
+            "node": "Parse Semrush",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Semrush": {
+      "main": [
+        [
+          {
+            "node": "GA4 runReport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GA4 runReport": {
+      "main": [
+        [
+          {
+            "node": "Parse GA4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse GA4": {
+      "main": [
+        [
+          {
+            "node": "Get current report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get current report": {
+      "main": [
+        [
+          {
+            "node": "Build report.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build report.json": {
+      "main": [
+        [
+          {
+            "node": "Commit to GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit to GitHub": {
+      "main": [
+        [
+          {
+            "node": "Email summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London",
+    "saveManualExecutions": true
+  }
+}

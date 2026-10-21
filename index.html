@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Potentially Search Intelligence</title>
+  <meta name="description" content="Concept dashboard: how Potentially, the skills and career readiness platform for higher education, is found, understood and cited across search engines and AI answers.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" data-tab="overview" aria-label="Potentially Search Intelligence home">
+        <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M49.58,35.47c-.14-.18,0-.31.08-.44.6-1.14,1.19-2.28,1.82-3.4.91-1.59,1.86-3.15,2.78-4.74.34-.59.64-1.2.9-1.82.58-1.41-.05-2.65-1.17-3.31-.98-.58-2.05-.75-3.16-.59-1.7.24-2.97,1.12-3.84,2.62-6.17,10.73-11.63,21.81-16.52,33.17-3.33,7.73-6.39,15.57-9.24,23.49-.06.17-.13.33-.19.5C6.79,68.24,1.64,44.17,14.55,24.9,28.48,4.11,56.29-.4,75.95,13.56c20.31,14.43,24.29,42.35,9.69,61.71-14.91,19.77-40.92,21.85-58.06,10.74,2.24-6.36,4.7-12.65,7.25-18.95.35.6.65,1.16.98,1.7,1.03,1.67,2.25,3.19,3.74,4.47,1.89,1.63,4.1,2.54,6.55,2.9,3.53.53,6.88-.14,10.11-1.56,4.24-1.87,7.89-4.57,11.01-7.99,3.39-3.72,6.03-7.91,7.74-12.66,1.18-3.27,1.64-6.65,1.37-10.11-.16-2.05-.63-4.02-1.58-5.86-1.28-2.47-3.22-4.2-5.85-5.13-2.93-1.03-5.94-1.42-9.03-1.12-3.53.34-6.78,1.53-9.79,3.4-.16.1-.32.21-.49.34,0,.03,0,.04,0,.04ZM61.79,62.1c-1.5,1.88-3.13,3.58-5.11,4.92-1.37.93-2.84,1.63-4.47,1.96-2.06.41-4.05.22-5.97-.65-1.4-.63-2.68-1.45-3.74-2.57-2.43-2.55-3.14-5.54-2.19-8.92.58-2.07,1.52-4,2.59-5.86,1.86-3.23,4.12-6.13,6.96-8.56,1.83-1.57,3.84-2.85,6.15-3.61,2.15-.71,4.33-.85,6.55-.32,2.72.65,4.45,2.33,5.28,4.96.51,1.6.61,3.24.47,4.91-.17,1.99-.64,3.91-1.52,5.7-1.39,2.83-3.01,5.52-4.99,8.03Z"/></svg><span class="brand-name">Potentially</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-product">Search Intelligence</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="status-pill"><span class="dot" aria-hidden="true"></span><span id="snapshot-pill">Research snapshot</span></span>
+        <button class="btn-ghost" type="button" data-tab="pipeline">n8n data pipeline</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Dashboard sections">
+    <div class="tabs-inner" role="tablist">
+      <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-tab="geo">GEO &amp; AI answers</button>
+      <button role="tab" data-tab="website">Website health</button>
+      <button role="tab" data-tab="keywords">Keywords &amp; content</button>
+      <button role="tab" data-tab="competitors">Competitors</button>
+      <button role="tab" data-tab="recommendations">Recommendations</button>
+      <button role="tab" data-tab="roadmap">Roadmap</button>
+      <button role="tab" data-tab="pipeline">Data pipeline</button>
+    </div>
+  </nav>
+
+  <main id="app">
+    <div class="loading" id="loading">Loading report…</div>
+
+    <!-- OVERVIEW -->
+    <section class="panel" id="panel-overview" data-panel="overview" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Search &amp; AI visibility overview</p>
+          <h1>How Potentially is found, understood and cited</h1>
+          <p class="lede">One view of potential.ly across Google, AI answer engines and site performance. It is built so an n8n workflow can refresh it automatically every week.</p>
+        </div>
+      </div>
+      <div class="banner">
+        <div>
+          <strong id="ov-snapshot">Snapshot</strong>
+          <p>The site crawl, Lighthouse audits and AI prompt tests are live data. GA4 and Semrush are placeholders until the n8n workflow connects them.</p>
+        </div>
+        <button class="link-btn" type="button" data-tab="pipeline">View methodology</button>
+      </div>
+      <div class="kpi-grid" id="ov-kpis"></div>
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">What needs attention</p>
+          <h2>Priority signals</h2>
+          <ul class="signal-list" id="ov-signals"></ul>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div><p class="eyebrow">Google Lighthouse · mobile</p><h2>Performance by key page</h2></div>
+            <span class="chip">Target 90+</span>
+          </div>
+          <div class="chart-box tall"><canvas id="ov-perf-chart" aria-label="Mobile performance score by page"></canvas></div>
+        </article>
+      </div>
+      <article class="card placeholder-card">
+        <div class="card-head">
+          <div><p class="eyebrow">Google Analytics 4</p><h2>Traffic &amp; conversions</h2></div>
+          <span class="chip chip-pending">Awaiting n8n + GA4</span>
+        </div>
+        <div class="kpi-grid compact" id="ov-ga4"></div>
+        <p class="note">When connected, this layer adds sessions, organic landing pages, demo requests and an <strong>AI-referral channel</strong> (chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com). That shows whether GEO work turns into visits.</p>
+      </article>
+    </section>
+
+    <!-- GEO -->
+    <section class="panel" id="panel-geo" data-panel="geo" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Generative engine optimisation</p>
+          <h1>Is Potentially the answer when universities ask AI?</h1>
+          <p class="lede">I tested 12 questions a careers service director, employability lead, learning technologist or researcher-development manager would ask. Each was checked for whether potential.ly was cited, whether Potentially was named, and who the answer recommended instead.</p>
+        </div>
+      </div>
+      <div class="kpi-grid" id="geo-kpis"></div>
+      <article class="card">
+        <div class="card-head">
+          <div><p class="eyebrow">Prompt test · 21 Oct 2026</p><h2>Buyer questions vs. AI answers</h2></div>
+          <span class="chip">1 engine · directional</span>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="geo-prompts"></table></div>
+        <p class="note" id="geo-engine-note"></p>
+      </article>
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Share of answers</p>
+          <h2>Vendors named in the answers</h2>
+          <div class="chart-box tall"><canvas id="geo-cited-chart" aria-label="Number of prompts naming each vendor"></canvas></div>
+          <p class="note">Number of the 12 answers naming each vendor. No vendor is named more than twice: UK higher education has no default answer yet. Potentially shown in teal.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div><p class="eyebrow">Technical readiness</p><h2>GEO readiness score</h2></div>
+            <div class="score-big"><span id="geo-score">–</span><small>/100</small></div>
+          </div>
+          <div id="geo-parts" class="bar-list"></div>
+          <p class="note">This is an internal benchmark, not a Semrush AI Visibility Score. It combines access, entity clarity, structured data, answer formats, authority and freshness checks from the crawl.</p>
+        </article>
+      </div>
+      <article class="card">
+        <p class="eyebrow">Readiness checks</p>
+        <h2>Can AI engines read, understand and trust potential.ly?</h2>
+        <ul class="check-list" id="geo-checks"></ul>
+      </article>
+      <article class="card placeholder-card">
+        <div class="card-head">
+          <div><p class="eyebrow">AI visibility layer</p><h2>From readiness to measured visibility</h2></div>
+          <span class="chip chip-pending">Awaiting n8n + Semrush</span>
+        </div>
+        <div class="kpi-grid compact" id="geo-semrush"></div>
+        <div class="model-row">
+          <span>Model coverage</span>
+          <span class="chip chip-muted">ChatGPT</span><span class="chip chip-muted">Google AI Overviews</span><span class="chip chip-muted">Gemini</span><span class="chip chip-muted">Perplexity</span><span class="chip chip-muted">Copilot</span>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Content to create</p>
+        <h2>Citable answer pages Potentially is missing</h2>
+        <div class="cluster-grid" id="geo-clusters"></div>
+      </article>
+    </section>
+
+    <!-- WEBSITE -->
+    <section class="panel" id="panel-website" data-panel="website" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Website health</p>
+          <h1>Speed, crawlability and on-page SEO</h1>
+          <p class="lede">Lighthouse mobile audits of 12 key pages, plus a full crawl of all 46 URLs in Potentially's XML sitemap and the pages they link to.</p>
+        </div>
+      </div>
+      <div class="kpi-grid" id="web-kpis"></div>
+      <article class="card">
+        <div class="card-head">
+          <div><p class="eyebrow">Google Lighthouse 13 · mobile · 21 Oct 2026</p><h2>Key page scorecard</h2></div>
+          <div class="legend-inline"><span class="pill good">90–100</span><span class="pill ok">50–89</span><span class="pill bad">0–49</span></div>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="web-lh"></table></div>
+        <p class="note">LCP = Largest Contentful Paint (good ≤ 2.5s). TBT = Total Blocking Time. Lab runs on a throttled mid-range phone. Every key page is in the green: the site is not what holds Potentially back. Google indexes mobile-first.</p>
+      </article>
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Biggest speed wins</p>
+          <h2>Lighthouse opportunities</h2>
+          <ul class="opp-list" id="web-opps"></ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Failing audits</p>
+          <h2>Failing audits across key pages</h2>
+          <ul class="opp-list" id="web-fails"></ul>
+        </article>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">On-page SEO · full crawl</p>
+          <h2>Titles without the brand name</h2>
+          <div class="chart-box"><canvas id="web-meta-chart" aria-label="Share of pages whose title tag does not include Potentially, by section"></canvas></div>
+          <div class="table-wrap"><table class="data-table small" id="web-sections"></table></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Structured data</p>
+          <h2>Schema types found across 46 pages</h2>
+          <div id="web-schema" class="bar-list"></div>
+          <p class="note">Organization and BreadcrumbList are sitewide and articles carry Article + Person. Product (SoftwareApplication) and FAQ markup reach only 2 pages and 1 page.</p>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-head">
+          <div><p class="eyebrow">Crawl hygiene</p><h2>Content &amp; link issues</h2></div>
+          <span class="chip" id="web-hygiene-count"></span>
+        </div>
+        <div class="grid-2 inner">
+          <div>
+            <h3>URLs that need action</h3>
+            <div class="table-wrap scroll"><table class="data-table small" id="web-hygiene"></table></div>
+          </div>
+          <div>
+            <h3>Broken internal links</h3>
+            <div class="table-wrap"><table class="data-table small" id="web-broken"></table></div>
+            <h3>Site-level checks</h3>
+            <ul class="check-list compact" id="web-site"></ul>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Money pages</p>
+        <h2>What Google and AI see on key pages</h2>
+        <div class="table-wrap"><table class="data-table small" id="web-priority"></table></div>
+      </article>
+    </section>
+
+    <!-- KEYWORDS -->
+    <section class="panel" id="panel-keywords" data-panel="keywords" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Keywords &amp; content</p>
+          <h1>What universities search for, and whether Potentially answers it</h1>
+          <p class="lede">Live Google Autocomplete demand (UK) mapped against Potentially's own page titles, H1s, URLs and meta descriptions. Volumes, difficulty and rankings come from Semrush once n8n connects it.</p>
+        </div>
+      </div>
+      <div class="banner">
+        <div>
+          <strong>Semrush layer pending</strong>
+          <p>The Volume and Position columns are placeholders. Coverage is measured today: <b>Covered</b> means a Potentially page targets every word, <b>Partial</b> means some words, and <b>Gap</b> means no page targets it.</p>
+        </div>
+        <span class="chip chip-pending">Awaiting n8n + Semrush</span>
+      </div>
+      <div class="kpi-grid" id="kw-kpis"></div>
+      <div class="cluster-tabs" id="kw-cluster-tabs" role="tablist" aria-label="Keyword clusters"></div>
+      <article class="card">
+        <div class="table-wrap"><table class="data-table" id="kw-table"></table></div>
+      </article>
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Resources</p>
+          <h2>Articles published by year</h2>
+          <div class="chart-box"><canvas id="kw-cadence-chart" aria-label="Resource articles published per year, total and on current positioning"></canvas></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Content quality</p>
+          <h2>Resource hub audit</h2>
+          <ul class="signal-list" id="kw-content"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPETITORS -->
+    <section class="panel" id="panel-competitors" data-panel="competitors" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Market benchmark</p>
+          <h1>Potentially vs. the platforms AI recommends</h1>
+          <p class="lede">These competitors were picked because they appeared in the AI answers above. Mobile Lighthouse scores are for each homepage, run the same day.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Performance · mobile homepage</p>
+          <h2>Lighthouse performance score</h2>
+          <div class="chart-box tall"><canvas id="comp-chart" aria-label="Mobile performance score: Potentially vs competitors"></canvas></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Positioning</p>
+          <h2>Competitive takeaways</h2>
+          <ul class="signal-list" id="comp-takeaways"></ul>
+        </article>
+      </div>
+      <article class="card">
+        <p class="eyebrow">Scorecard</p>
+        <h2>Speed, entity signals and AI visibility</h2>
+        <div class="table-wrap"><table class="data-table" id="comp-table"></table></div>
+      </article>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section class="panel" id="panel-recommendations" data-panel="recommendations" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Action centre</p>
+          <h1>Strategic recommendations</h1>
+          <p class="lede">Ranked by impact on demo requests and AI visibility. The site is in excellent shape, so most of the work is content, entity signals and presence on other sites.</p>
+        </div>
+      </div>
+      <div class="filter-row" id="rec-filters" role="group" aria-label="Filter by priority"></div>
+      <div class="rec-grid" id="rec-list"></div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="panel" id="panel-roadmap" data-panel="roadmap" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Delivery</p>
+          <h1>90-day implementation roadmap</h1>
+          <p class="lede">Planned as test-and-learn cycles: fix identity and measurement first, then publish citable content, then build presence beyond the site.</p>
+        </div>
+      </div>
+      <ol class="roadmap" id="roadmap"></ol>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="panel" id="panel-pipeline" data-panel="pipeline" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Automation</p>
+          <h1>The n8n data pipeline</h1>
+          <p class="lede">This dashboard reads one file, <code>data/report.json</code>. An n8n workflow will rebuild that file every week from the crawler, Lighthouse, Semrush and GA4, then redeploy the site. Nobody has to compile the report by hand.</p>
+        </div>
+      </div>
+      <article class="card">
+        <p class="eyebrow">Workflow</p>
+        <h2>Weekly refresh · Monday 06:00</h2>
+        <div class="flow" id="pipe-flow"></div>
+      </article>
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Sources</p>
+          <h2>Connection status</h2>
+          <ul class="source-list" id="pipe-sources"></ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Methodology</p>
+          <h2>How this snapshot was measured</h2>
+          <ul class="method-list" id="pipe-method"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Independent concept prepared by <strong>Anas Tali</strong>, October 2026. Not an official Potentially product. All data comes from public sources; Potentially branding is used for presentation only.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
